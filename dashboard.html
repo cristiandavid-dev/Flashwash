@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <title>Dashboard Flashwash</title>
+</head>
+
+<body class="bg-slate-100 min-h-screen">
+
+<header class="bg-blue-600 text-white shadow-lg">
+
+    <div class="max-w-7xl mx-auto px-8 py-4 flex justify-between items-center">
+
+        <div class="flex items-center gap-4">
+
+            <img src="img/logo.png" class="w-16">
+
+            <div>
+                <h1 class="text-2xl font-bold">
+                    Flashwash
+                </h1>
+
+                <p class="text-sm">
+                    Panel principal
+                </p>
+            </div>
+
+        </div>
+
+        <button
+            onclick="cerrarSesion()"
+            class="bg-white text-blue-600 px-4 py-2 rounded-lg font-semibold hover:bg-slate-100"
+        >
+            Cerrar sesión
+        </button>
+
+    </div>
+
+</header>
+
+<main class="max-w-7xl mx-auto p-8">
+
+    <div class="bg-white rounded-2xl shadow-md p-6 mb-8">
+
+        <h2 class="text-3xl font-bold mb-2">
+            Bienvenido 👋
+        </h2>
+
+        <p class="text-gray-600">
+            Usuario:
+            <span id="usuario" class="font-semibold"></span>
+        </p>
+
+    </div>
+
+    <h3 class="text-2xl font-bold mb-6">
+        Servicios Disponibles
+    </h3>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+        <div class="bg-white rounded-2xl shadow-md p-6 hover:scale-105 transition">
+
+            <h4 class="text-xl font-bold mb-3">
+                Lavado Sencillo
+            </h4>
+
+            <p class="text-gray-600 mb-4">
+                Lavado exterior rápido y eficiente.
+            </p>
+
+            <p class="text-blue-600 font-bold">
+                $25.000
+            </p>
+
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-md p-6 hover:scale-105 transition">
+
+            <h4 class="text-xl font-bold mb-3">
+                Polichado Completo
+            </h4>
+
+            <p class="text-gray-600 mb-4">
+                Incluye encerado y brillo premium.
+            </p>
+
+            <p class="text-blue-600 font-bold">
+                $45.000
+            </p>
+
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-md p-6 hover:scale-105 transition">
+
+            <h4 class="text-xl font-bold mb-3">
+                Lavado de Motor
+            </h4>
+
+            <p class="text-gray-600 mb-4">
+                Limpieza profunda del motor.
+            </p>
+
+            <p class="text-blue-600 font-bold">
+                $30.000
+            </p>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script>
+
+    const usuario = localStorage.getItem("usuario");
+
+    document.getElementById("usuario").innerText = usuario;
+
+    function cerrarSesion(){
+
+        localStorage.removeItem("usuario");
+
+        window.location.href = "index.html";
+
+    }
+
+</script>
+
+</body>
+</html>
